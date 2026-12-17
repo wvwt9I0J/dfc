@@ -1,0 +1,842 @@
+/* ============================================================================
+   DFC v4.0 — IRON INK COMIC-ARCADE FIGHTING GAME UI SYSTEM
+   Inspired directly by user's visual references:
+     @supermerger (1-bit ink halftone / scanline notched panels)
+     @betonyumruklar (skewed crimson combat banners, bold ink outlines, octagon grit)
+     @never.seen.red (segmented arcade fight HUD, dramatic VS framing)
+     @divesofcrow / @black_margin_ (high-contrast cel-comic punch & rim color)
+   ZERO generic rounded dark-glass AI SaaS boxes!
+   ============================================================================ */
+
+:root {
+  --ink-black: #06070b;
+  --ink-panel: #10121a;
+  --ink-panel-2: #161924;
+  --ink-border: #2a2f3f;
+  --ink-border-bright: #e5e7eb;
+  --text-primary: #f8fafc;
+  --text-secondary: #a1a8bc;
+  --text-dim: #6b7280;
+  --crimson: #ff1e42;
+  --crimson-dark: #b9102d;
+  --gold: #ffbe0b;
+  --gold-dark: #c98a00;
+  --cyan: #00d4ff;
+  --cyan-dark: #008eb3;
+  --emerald: #10e088;
+  --emerald-dark: #069c5d;
+  --violet: #a855f7;
+  --comic-shadow: 4px 4px 0px #000000;
+  --comic-shadow-lg: 7px 7px 0px #000000;
+  --chamfer-md: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  --chamfer-sm: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  min-height: 100vh;
+  background-color: var(--ink-black);
+  /* Subtle @supermerger monochrome halftone + diagonal iron-cage grit (NO generic AI glowing blobs!) */
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 30, 66, 0.025) 0px,
+      rgba(255, 30, 66, 0.025) 2px,
+      transparent 2px,
+      transparent 16px
+    );
+  background-size: 16px 16px, 24px 24px;
+  color: var(--text-primary);
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.dfc-logo-mark,
+.dfc-display-font {
+  font-family: 'Barlow Condensed', 'Outfit', 'Impact', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ============================================================================
+   CHAMFERED COMIC-NOIR FIGHTING GAME PANELS (Sharp Ink Borders + Hard Shadow)
+   ============================================================================ */
+.glass-panel,
+.noir-card {
+  position: relative;
+  background: linear-gradient(180deg, var(--ink-panel-2) 0%, var(--ink-panel) 100%);
+  border: 2px solid var(--ink-border);
+  border-radius: 2px;
+  padding: 16px;
+  box-shadow: var(--comic-shadow);
+  transition: border-color 0.14s ease, transform 0.14s ease;
+}
+
+/* Sharp diagonal comic corner notch accent */
+.glass-panel::before,
+.noir-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 3px;
+  background: var(--crimson);
+  pointer-events: none;
+}
+
+.noir-card-crimson {
+  border-color: var(--crimson);
+  box-shadow: 5px 5px 0px #000000, inset 0 0 0 1px rgba(255, 30, 66, 0.25);
+}
+
+.noir-card-crimson::before {
+  width: 56px;
+  background: var(--crimson);
+}
+
+.noir-card-amber {
+  border-color: var(--gold);
+  box-shadow: 5px 5px 0px #000000, inset 0 0 0 1px rgba(255, 190, 11, 0.22);
+}
+
+.noir-card-amber::before {
+  width: 56px;
+  background: var(--gold);
+}
+
+/* Skewed Comic Broadcast Tags (@betonyumruklar style!) */
+.pill-badge,
+.comic-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 11px;
+  font-family: 'Barlow Condensed', 'Outfit', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: #1f2433;
+  color: #f8fafc;
+  border: 2px solid #3f465c;
+  transform: skewX(-10deg);
+  box-shadow: 2px 2px 0px #000000;
+}
+
+.pill-crimson,
+.comic-badge-red {
+  background: var(--crimson);
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.pill-gold,
+.comic-badge-amber {
+  background: var(--gold);
+  color: #06070b;
+  border-color: #06070b;
+}
+
+.pill-emerald,
+.comic-badge-lime {
+  background: var(--emerald);
+  color: #06070b;
+  border-color: #06070b;
+}
+
+.pill-cyan {
+  background: var(--cyan);
+  color: #06070b;
+  border-color: #06070b;
+}
+
+/* ============================================================================
+   KINETIC FIGHTING-GAME ACTION BUTTONS (Skewed Impact Silhouette + Shine Sweep)
+   ============================================================================ */
+.btn-action,
+.noir-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  font-family: 'Barlow Condensed', 'Outfit', sans-serif;
+  font-size: 0.96rem;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: var(--text-primary);
+  background: #191d2b;
+  border: 2px solid #485069;
+  border-radius: 2px;
+  box-shadow: 3px 3px 0px #000000;
+  transform: skewX(-7deg);
+  transition: transform 0.1s cubic-bezier(0.22, 1, 0.36, 1), background 0.14s ease, border-color 0.14s ease, box-shadow 0.1s ease;
+}
+
+.btn-action::after,
+.noir-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+  transition: left 0.32s ease;
+  pointer-events: none;
+}
+
+.btn-action:hover:not(:disabled)::after,
+.noir-btn:hover:not(:disabled)::after {
+  left: 140%;
+}
+
+.btn-action:hover:not(:disabled),
+.noir-btn:hover:not(:disabled) {
+  background: #252b3f;
+  border-color: #ffffff;
+  transform: skewX(-7deg) translate(-1px, -2px);
+  box-shadow: 5px 5px 0px #000000;
+}
+
+.btn-action:active:not(:disabled),
+.noir-btn:active:not(:disabled) {
+  transform: skewX(-7deg) translate(2px, 2px);
+  box-shadow: 1px 1px 0px #000000;
+}
+
+.btn-action:disabled,
+.noir-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.btn-crimson,
+.noir-btn-primary {
+  background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-dark) 100%);
+  border-color: #ffffff;
+  color: #ffffff;
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.btn-crimson:hover:not(:disabled),
+.noir-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ff3355 0%, var(--crimson) 100%);
+}
+
+.btn-amber,
+.noir-btn-amber {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  border-color: #06070b;
+  color: #06070b;
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.btn-amber:hover:not(:disabled),
+.noir-btn-amber:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ffd24d 0%, var(--gold) 100%);
+  color: #06070b;
+}
+
+.btn-cyan {
+  background: linear-gradient(135deg, var(--cyan) 0%, var(--cyan-dark) 100%);
+  border-color: #06070b;
+  color: #06070b;
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.btn-emerald {
+  background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
+  border-color: #06070b;
+  color: #06070b;
+  box-shadow: 4px 4px 0px #000000;
+}
+
+/* ============================================================================
+   MAIN SHELL, BROADCAST TOPBAR & ARCADE NAVIGATION BAR
+   ============================================================================ */
+.dfc-shell {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 14px 18px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dfc-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 18px;
+  background: linear-gradient(90deg, #0c0e15 0%, #151824 65%, #1d1018 100%);
+  border: 2px solid #353b4e;
+  border-left: 6px solid var(--crimson);
+  box-shadow: var(--comic-shadow);
+}
+
+.dfc-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dfc-logo-mark {
+  font-size: 1.75rem;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  padding: 2px 14px;
+  background: var(--crimson);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  transform: skewX(-12deg);
+  box-shadow: 3px 3px 0px #000000;
+}
+
+.dfc-telemetry-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+
+.telemetry-pill {
+  padding: 5px 10px;
+  border: 1px solid #31374a;
+  background: #090b10;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.telemetry-pill strong {
+  font-weight: 900;
+  color: var(--text-primary);
+}
+
+/* Fighting-Game Mode Select Navigation Bar */
+.dfc-nav {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  padding: 6px;
+  background: #0a0c12;
+  border: 2px solid #2b3042;
+  box-shadow: var(--comic-shadow);
+}
+
+.dfc-tab {
+  padding: 10px 10px;
+  background: #141722;
+  border: 2px solid transparent;
+  color: var(--text-secondary);
+  font-family: 'Barlow Condensed', 'Outfit', sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  font-size: 0.98rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transform: skewX(-6deg);
+  transition: all 0.14s ease;
+}
+
+.dfc-tab:hover {
+  color: #ffffff;
+  background: #1e2334;
+  border-color: #4f5875;
+}
+
+.dfc-tab.active {
+  background: var(--crimson);
+  color: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 3px 3px 0px #000000;
+}
+
+/* Coach Gym 3-Pillar Segmented Bar */
+.segmented-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 6px;
+  background: #0a0c12;
+  border: 2px solid #2a2f40;
+}
+
+.segmented-tab {
+  padding: 10px 12px;
+  border: 2px solid transparent;
+  background: #141722;
+  color: var(--text-secondary);
+  font-family: 'Barlow Condensed', 'Outfit', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transform: skewX(-5deg);
+  transition: all 0.14s ease;
+}
+
+.segmented-tab.active {
+  background: var(--gold);
+  color: #06070b;
+  border-color: #06070b;
+  box-shadow: 3px 3px 0px #000000;
+}
+
+.metric-tile {
+  padding: 10px 12px;
+  background: #090b11;
+  border: 1px solid #2a2f40;
+  border-left: 3px solid var(--cyan);
+}
+
+.diet-tile {
+  padding: 11px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text-primary);
+  background: #0b0d14;
+  border: 2px solid #2a2f40;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.14s ease;
+}
+
+.diet-tile.active {
+  background: #1d1709;
+  border-color: var(--gold);
+  box-shadow: 3px 3px 0px #000000;
+}
+
+/* Two-Column Workspace */
+.dfc-main-grid {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+/* ============================================================================
+   3D OCTAGON STAGE CHROME + COMIC ONOMATOPOEIA ("GÜM!", "NAKAVT!")
+   ============================================================================ */
+.dfc-stage-shell {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 2px solid #353c52;
+  background: #06080e;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.7);
+}
+
+.dfc-stage-controls {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  z-index: 6;
+}
+
+.dfc-showcase-anim-bar {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  display: flex;
+  gap: 5px;
+  z-index: 6;
+}
+
+.dfc-cam-chip {
+  padding: 4px 9px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  background: rgba(8, 10, 16, 0.88);
+  color: #e2e8f0;
+  border: 1px solid #485069;
+  transform: skewX(-8deg);
+  transition: all 0.12s ease;
+}
+
+.dfc-cam-chip:hover {
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.dfc-cam-chip.active {
+  background: var(--crimson);
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.dfc-cam-chip.active-cyan {
+  background: var(--cyan);
+  color: #06070b;
+  border-color: #06070b;
+}
+
+.dfc-stage-status-tag {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  background: rgba(6, 7, 11, 0.88);
+  border: 1px solid #353c52;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #cbd5e1;
+  pointer-events: none;
+}
+
+.dfc-dot-live {
+  width: 7px;
+  height: 7px;
+  background: var(--emerald);
+  box-shadow: 0 0 8px var(--emerald);
+}
+
+@keyframes dfcComicPop {
+  0% {
+    transform: translate(-50%, -50%) scale(0.35) rotate(-14deg);
+    opacity: 0;
+  }
+  25% {
+    transform: translate(-50%, -50%) scale(1.22) rotate(-5deg);
+    opacity: 1;
+  }
+  78% {
+    transform: translate(-50%, -62%) scale(1.0) rotate(-3deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -82%) scale(0.92) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+.dfc-comic-onomatopoeia {
+  position: absolute;
+  z-index: 12;
+  pointer-events: none;
+  font-family: 'Barlow Condensed', 'Impact', sans-serif;
+  font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow:
+    3px 3px 0px #000000,
+    -2px -2px 0px #000000,
+    2px -2px 0px #000000,
+    -2px 2px 0px #000000,
+    0px 6px 14px rgba(0, 0, 0, 0.85);
+  animation: dfcComicPop 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.dfc-impact-frame-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  border: 4px solid var(--crimson);
+  box-shadow: inset 0 0 55px rgba(255, 30, 66, 0.52);
+}
+
+/* ============================================================================
+   PRE-FIGHT VS CLASH OVERLAY & AUTHENTIC SEGMENTED ARCADE FIGHT HUD
+   ============================================================================ */
+.dfc-vs-screen {
+  position: relative;
+  min-height: 490px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 28px 26px;
+  background:
+    linear-gradient(110deg, rgba(255, 30, 66, 0.22) 0%, rgba(10, 12, 18, 0.96) 46%, rgba(10, 12, 18, 0.96) 54%, rgba(0, 212, 255, 0.22) 100%),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 10px);
+  overflow: hidden;
+}
+
+.dfc-vs-portrait-box {
+  position: relative;
+  width: 195px;
+  height: 195px;
+  border: 3px solid #ffffff;
+  box-shadow: 7px 7px 0px #000000;
+  overflow: hidden;
+  background: #0a0c12;
+  transform: skewX(-6deg);
+}
+
+.dfc-vs-portrait-box img {
+  width: 112%;
+  height: 112%;
+  object-fit: cover;
+  transform: skewX(6deg) translate(-4%, -2%);
+}
+
+.dfc-vs-bolt {
+  font-family: 'Barlow Condensed', 'Impact', sans-serif;
+  font-size: 4.8rem;
+  font-weight: 900;
+  font-style: italic;
+  color: var(--gold);
+  text-shadow: 5px 5px 0px #000000, -2px -2px 0px var(--crimson);
+  line-height: 1;
+}
+
+.arcade-hud {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 16px;
+  background: linear-gradient(180deg, #131622 0%, #090b11 100%);
+  border-bottom: 3px solid #2b3145;
+}
+
+.arcade-fighter-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.arcade-portrait-mini {
+  width: 52px;
+  height: 52px;
+  border: 2px solid #ffffff;
+  box-shadow: 3px 3px 0px #000000;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #0d1018;
+}
+
+.arcade-portrait-mini img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.arcade-bar-track {
+  position: relative;
+  width: 100%;
+  height: 20px;
+  background: #090b10;
+  border: 2px solid #ffffff;
+  transform: skewX(-12deg);
+  overflow: hidden;
+  box-shadow: 3px 3px 0px #000000;
+}
+
+/* Segmented Street Fighter / @never.seen.red tick overlay */
+.arcade-bar-track::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 18px,
+    rgba(6, 7, 11, 0.55) 18px,
+    rgba(6, 7, 11, 0.55) 20px
+  );
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Trailing white/gold damage ghost-lag bar! */
+.arcade-bar-ghost {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: #ffbe0b;
+  transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+
+.arcade-bar-fill-hp {
+  position: relative;
+  height: 100%;
+  z-index: 2;
+  background: linear-gradient(180deg, #34f59f 0%, #10b981 100%);
+  transition: width 0.14s ease-out;
+}
+
+.arcade-bar-fill-hp.danger {
+  background: linear-gradient(180deg, #ff4769 0%, #c8102e 100%);
+}
+
+.arcade-bar-track-stam {
+  width: 100%;
+  height: 8px;
+  margin-top: 5px;
+  background: #090b10;
+  border: 1px solid #485069;
+  transform: skewX(-12deg);
+  overflow: hidden;
+}
+
+.arcade-bar-fill-stam {
+  height: 100%;
+  background: linear-gradient(90deg, #f59e0b 0%, #fde047 100%);
+  transition: width 0.2s ease-out;
+}
+
+/* Opponent Portrait Card Frame */
+.dfc-opp-portrait {
+  width: 64px;
+  height: 64px;
+  border: 2px solid #ffffff;
+  box-shadow: 3px 3px 0px #000000;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #0d1018;
+  position: relative;
+}
+
+.dfc-opp-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Crisp Stat Bars */
+.stat-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meter-track,
+.stat-meter-track {
+  height: 8px;
+  background: #0a0c12;
+  border: 1px solid #2e3448;
+  overflow: hidden;
+}
+
+.meter-fill,
+.stat-meter-fill {
+  height: 100%;
+  background: var(--cyan);
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Form Elements */
+.noir-input,
+.noir-select {
+  width: 100%;
+  padding: 9px 12px;
+  background: #080a10;
+  color: var(--text-primary);
+  border: 2px solid #353c52;
+  border-radius: 2px;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.noir-input:focus,
+.noir-select:focus {
+  outline: none;
+  border-color: var(--cyan);
+}
+
+/* Modal Backdrop & Frame */
+.fight-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(4, 5, 9, 0.90);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  overflow-y: auto;
+}
+
+.fight-modal-frame {
+  width: 100%;
+  max-width: 1220px;
+  background: #0c0e16;
+  border: 3px solid #ffffff;
+  box-shadow: 10px 10px 0px #000000;
+  overflow: hidden;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1080px) {
+  .dfc-main-grid {
+    grid-template-columns: 1fr;
+  }
+  .dfc-nav {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .dfc-vs-screen {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .dfc-nav {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .segmented-tabs {
+    grid-template-columns: 1fr;
+  }
+  .dfc-shell {
+    padding: 10px 10px 72px;
+  }
+}

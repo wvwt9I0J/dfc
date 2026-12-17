@@ -1,0 +1,19 @@
+project_id = "dfc-dark-fight-championship"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+extra_search_path = ["public"]
+max_rows = 200
+
+[auth]
+enabled = true
+site_url = "http://localhost:5173"
+enable_signup = true
+
+[auth.external.github]
+enabled = true
+# GitHub OAuth hedef hesap: https://github.com/wvwt9I0J
+client_id = "env(SUPABASE_AUTH_GITHUB_CLIENT_ID)"
+secret = "env(SUPABASE_AUTH_GITHUB_SECRET)"

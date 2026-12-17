@@ -1,0 +1,37 @@
+node_modules/
+**/node_modules/
+client/dist/
+server-go/dfc-server.exe
+desktop-launcher-csharp/bin/
+desktop-launcher-csharp/obj/
+
+# Secrets, Local Env & MCP configs (ONLY *.example.* are tracked!)
+.env
+.env.*
+**/.env
+**/.env.*
+!**/.env.example
+.mcp.json
+
+# C++ / Native / Build / Log artifacts
+*.log
+*.exe
+*.obj
+*.lib
+*.exp
+*.pdb
+engine-cpp/build/
+
+# Unity generated caches
+unity-project/Library/
+unity-project/Temp/
+unity-project/Logs/
+unity-project/Obj/
+unity-project/UserSettings/
+
+# Blender heavy intermediate caches & frame dumps (exported GLB/FBX & master .blend stay tracked)
+blender-pipeline/v4/renders/cine_frames_v6/
+blender-pipeline/v4/dfc_character_base.blend
+blender-pipeline/v4/dfc_character_rigged.blend
+blender-pipeline/v4/dfc_fighter_animated.blend
+*.blend1

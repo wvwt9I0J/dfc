@@ -1,0 +1,18 @@
+{
+  "name": "dfc-dark-fight-championship",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DFC: Dark Fight Championship — Cross-Platform MMA Coach & Autonomous 2.5D Fight Simulation (Web, Mobile, Desktop)",
+  "scripts": {
+    "dev:client": "npm --prefix client run dev",
+    "build:client": "npm --prefix client run build",
+    "test:client": "npm --prefix client run test",
+    "dev:server": "cd server-go && go run .",
+    "test:server": "cd server-go && go test -v ./...",
+    "build:launcher": "dotnet build desktop-launcher-csharp/DfcLauncher.csproj -c Release"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@testsprite/testsprite-mcp": "^0.0.48"
+  }
+}

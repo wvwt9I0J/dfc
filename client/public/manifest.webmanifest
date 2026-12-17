@@ -1,0 +1,10 @@
+{
+  "name": "DFC: Dark Fight Championship",
+  "short_name": "DFC MMA",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "description": "MMA Koçluk, Çoklu Dövüş Sanatı Ağı ve 2.5D Otonom Dövüş Oyunu"
+}

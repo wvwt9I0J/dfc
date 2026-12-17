@@ -1,0 +1,646 @@
+{
+  "fps": 30,
+  "clipCount": 80,
+  "clips": {
+    "IdleGuard": {
+      "duration": 0.8,
+      "impactTime": 0.4,
+      "isLoop": true,
+      "category": "locomotion",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "ExhaustedIdle": {
+      "duration": 1.0,
+      "impactTime": 0.467,
+      "isLoop": true,
+      "category": "locomotion",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "StepForward": {
+      "duration": 0.467,
+      "impactTime": 0.233,
+      "isLoop": true,
+      "category": "locomotion",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "StepBack": {
+      "duration": 0.467,
+      "impactTime": 0.233,
+      "isLoop": true,
+      "category": "locomotion",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "CircleLeft": {
+      "duration": 0.533,
+      "impactTime": 0.267,
+      "isLoop": true,
+      "category": "locomotion",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "CircleRight": {
+      "duration": 0.533,
+      "impactTime": 0.267,
+      "isLoop": true,
+      "category": "locomotion",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "WalkoutIntro": {
+      "duration": 1.2,
+      "impactTime": 0.633,
+      "isLoop": false,
+      "category": "locomotion",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "Jab": {
+      "duration": 0.467,
+      "impactTime": 0.167,
+      "isLoop": false,
+      "category": "striking",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "Cross": {
+      "duration": 0.6,
+      "impactTime": 0.233,
+      "isLoop": false,
+      "category": "striking",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "LeadHook": {
+      "duration": 0.6,
+      "impactTime": 0.233,
+      "isLoop": false,
+      "category": "striking",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "RearHook": {
+      "duration": 0.667,
+      "impactTime": 0.267,
+      "isLoop": false,
+      "category": "striking",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "LiverHook": {
+      "duration": 0.667,
+      "impactTime": 0.267,
+      "isLoop": false,
+      "category": "striking",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "Uppercut": {
+      "duration": 0.667,
+      "impactTime": 0.267,
+      "isLoop": false,
+      "category": "striking",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "Overhand": {
+      "duration": 0.733,
+      "impactTime": 0.3,
+      "isLoop": false,
+      "category": "striking",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "LowKick": {
+      "duration": 0.733,
+      "impactTime": 0.3,
+      "isLoop": false,
+      "category": "striking",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "BodyKick": {
+      "duration": 0.8,
+      "impactTime": 0.333,
+      "isLoop": false,
+      "category": "striking",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "HighKick": {
+      "duration": 0.867,
+      "impactTime": 0.367,
+      "isLoop": false,
+      "category": "striking",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "QuestionMarkKick": {
+      "duration": 0.867,
+      "impactTime": 0.433,
+      "isLoop": false,
+      "category": "striking",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "SpinningWheelKick": {
+      "duration": 1.0,
+      "impactTime": 0.467,
+      "isLoop": false,
+      "category": "striking",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "TeepPush": {
+      "duration": 0.667,
+      "impactTime": 0.267,
+      "isLoop": false,
+      "category": "striking",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "ElbowSlash": {
+      "duration": 0.6,
+      "impactTime": 0.233,
+      "isLoop": false,
+      "category": "striking",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "SpinningElbow": {
+      "duration": 0.8,
+      "impactTime": 0.367,
+      "isLoop": false,
+      "category": "striking",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "SlipCrossCounter": {
+      "duration": 0.933,
+      "impactTime": 0.4,
+      "isLoop": false,
+      "category": "striking",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "DuckUppercut": {
+      "duration": 1.0,
+      "impactTime": 0.467,
+      "isLoop": false,
+      "category": "striking",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "HighGuardBlock": {
+      "duration": 0.533,
+      "impactTime": 0.167,
+      "isLoop": false,
+      "category": "defense",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "SlipLeft": {
+      "duration": 0.533,
+      "impactTime": 0.2,
+      "isLoop": false,
+      "category": "defense",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "SlipRight": {
+      "duration": 0.533,
+      "impactTime": 0.2,
+      "isLoop": false,
+      "category": "defense",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "LegKickCheck": {
+      "duration": 0.6,
+      "impactTime": 0.2,
+      "isLoop": false,
+      "category": "defense",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "HitHead": {
+      "duration": 0.533,
+      "impactTime": 0.133,
+      "isLoop": false,
+      "category": "reaction",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "HitBody": {
+      "duration": 0.6,
+      "impactTime": 0.167,
+      "isLoop": false,
+      "category": "reaction",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "HitLeg": {
+      "duration": 0.533,
+      "impactTime": 0.133,
+      "isLoop": false,
+      "category": "reaction",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "HitStagger": {
+      "duration": 0.8,
+      "impactTime": 0.233,
+      "isLoop": false,
+      "category": "reaction",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "KnockdownKO": {
+      "duration": 1.0,
+      "impactTime": 0.5,
+      "isLoop": false,
+      "category": "reaction",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "GetUpCanvas": {
+      "duration": 0.933,
+      "impactTime": 0.567,
+      "isLoop": false,
+      "category": "reaction",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "Victory": {
+      "duration": 1.0,
+      "impactTime": 0.433,
+      "isLoop": true,
+      "category": "reaction",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "ClinchEnter_Atk": {
+      "duration": 0.8,
+      "impactTime": 0.367,
+      "isLoop": true,
+      "category": "grapple_paired",
+      "pairDistance": 0.64,
+      "pairedWith": "ClinchEnter_Def"
+    },
+    "ClinchEnter_Def": {
+      "duration": 0.8,
+      "impactTime": 0.367,
+      "isLoop": true,
+      "category": "grapple_paired",
+      "pairDistance": 0.64,
+      "pairedWith": "ClinchEnter_Atk"
+    },
+    "ClinchKnee_Atk": {
+      "duration": 0.733,
+      "impactTime": 0.3,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 0.64,
+      "pairedWith": "ClinchKnee_Def"
+    },
+    "ClinchKnee_Def": {
+      "duration": 0.733,
+      "impactTime": 0.3,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 0.64,
+      "pairedWith": "ClinchKnee_Atk"
+    },
+    "DoubleLeg_Atk": {
+      "duration": 1.133,
+      "impactTime": 0.7,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 1.1,
+      "pairedWith": "DoubleLeg_Def"
+    },
+    "DoubleLeg_Def": {
+      "duration": 1.133,
+      "impactTime": 0.7,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 1.1,
+      "pairedWith": "DoubleLeg_Atk"
+    },
+    "SprawlDefend_Atk": {
+      "duration": 0.933,
+      "impactTime": 0.4,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 1.1,
+      "pairedWith": "SprawlDefend_Def"
+    },
+    "SprawlDefend_Def": {
+      "duration": 0.933,
+      "impactTime": 0.4,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 1.1,
+      "pairedWith": "SprawlDefend_Atk"
+    },
+    "BodyLockSlam_Atk": {
+      "duration": 1.133,
+      "impactTime": 0.7,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 0.72,
+      "pairedWith": "BodyLockSlam_Def"
+    },
+    "BodyLockSlam_Def": {
+      "duration": 1.133,
+      "impactTime": 0.7,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 0.72,
+      "pairedWith": "BodyLockSlam_Atk"
+    },
+    "GroundTopIdle": {
+      "duration": 0.8,
+      "impactTime": 0.4,
+      "isLoop": true,
+      "category": "grapple_paired",
+      "pairDistance": 0.78,
+      "pairedWith": "GroundBottomGuard"
+    },
+    "GroundBottomGuard": {
+      "duration": 0.8,
+      "impactTime": 0.4,
+      "isLoop": true,
+      "category": "grapple_paired",
+      "pairDistance": 0.78,
+      "pairedWith": "GroundTopIdle"
+    },
+    "GroundPound_Atk": {
+      "duration": 0.933,
+      "impactTime": 0.3,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 0.78,
+      "pairedWith": "GroundPound_Def"
+    },
+    "GroundPound_Def": {
+      "duration": 0.933,
+      "impactTime": 0.3,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 0.78,
+      "pairedWith": "GroundPound_Atk"
+    },
+    "Armbar_Atk": {
+      "duration": 1.067,
+      "impactTime": 0.567,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 0.85,
+      "pairedWith": "Armbar_Def"
+    },
+    "Armbar_Def": {
+      "duration": 1.067,
+      "impactTime": 0.567,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 0.85,
+      "pairedWith": "Armbar_Atk"
+    },
+    "GuillotineChoke_Atk": {
+      "duration": 1.0,
+      "impactTime": 0.5,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 0.66,
+      "pairedWith": "GuillotineChoke_Def"
+    },
+    "GuillotineChoke_Def": {
+      "duration": 1.0,
+      "impactTime": 0.5,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 0.66,
+      "pairedWith": "GuillotineChoke_Atk"
+    },
+    "Combo_JabCrossHook": {
+      "duration": 1.4,
+      "impactTime": 0.9,
+      "isLoop": false,
+      "category": "striking",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "Combo_OneTwoLowKick": {
+      "duration": 1.533,
+      "impactTime": 1.033,
+      "isLoop": false,
+      "category": "striking",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "Combo_CrossBodyKick": {
+      "duration": 1.467,
+      "impactTime": 0.933,
+      "isLoop": false,
+      "category": "striking",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "SupermanPunch": {
+      "duration": 1.133,
+      "impactTime": 0.533,
+      "isLoop": false,
+      "category": "striking",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "SpinningBackFist": {
+      "duration": 1.133,
+      "impactTime": 0.5,
+      "isLoop": false,
+      "category": "striking",
+      "pairDistance": 0.0,
+      "pairedWith": null
+    },
+    "FlyingKnee_Atk": {
+      "duration": 1.2,
+      "impactTime": 0.533,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 1.32,
+      "pairedWith": "FlyingKnee_Def"
+    },
+    "FlyingKnee_Def": {
+      "duration": 1.2,
+      "impactTime": 0.533,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 1.32,
+      "pairedWith": "FlyingKnee_Atk"
+    },
+    "SingleLeg_Atk": {
+      "duration": 1.333,
+      "impactTime": 0.8,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 1.05,
+      "pairedWith": "SingleLeg_Def"
+    },
+    "SingleLeg_Def": {
+      "duration": 1.333,
+      "impactTime": 0.8,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 1.05,
+      "pairedWith": "SingleLeg_Atk"
+    },
+    "HipThrow_Atk": {
+      "duration": 1.4,
+      "impactTime": 0.867,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 0.68,
+      "pairedWith": "HipThrow_Def"
+    },
+    "HipThrow_Def": {
+      "duration": 1.4,
+      "impactTime": 0.867,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 0.68,
+      "pairedWith": "HipThrow_Atk"
+    },
+    "GuardPass_Atk": {
+      "duration": 1.133,
+      "impactTime": 0.567,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 0.78,
+      "pairedWith": "GuardPass_Def"
+    },
+    "GuardPass_Def": {
+      "duration": 1.133,
+      "impactTime": 0.567,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 0.78,
+      "pairedWith": "GuardPass_Atk"
+    },
+    "RearNakedChoke_Atk": {
+      "duration": 1.333,
+      "impactTime": 0.7,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 0.42,
+      "pairedWith": "RearNakedChoke_Def"
+    },
+    "RearNakedChoke_Def": {
+      "duration": 1.333,
+      "impactTime": 0.7,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 0.42,
+      "pairedWith": "RearNakedChoke_Atk"
+    },
+    "TriangleChoke_Atk": {
+      "duration": 1.333,
+      "impactTime": 0.7,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 0.82,
+      "pairedWith": "TriangleChoke_Def"
+    },
+    "TriangleChoke_Def": {
+      "duration": 1.333,
+      "impactTime": 0.7,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 0.82,
+      "pairedWith": "TriangleChoke_Atk"
+    },
+    "ClinchUppercut_Atk": {
+      "duration": 0.8,
+      "impactTime": 0.333,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 0.58,
+      "pairedWith": "ClinchUppercut_Def"
+    },
+    "ClinchUppercut_Def": {
+      "duration": 0.8,
+      "impactTime": 0.333,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 0.58,
+      "pairedWith": "ClinchUppercut_Atk"
+    },
+    "WallWrestle_Atk": {
+      "duration": 1.0,
+      "impactTime": 0.5,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 0.54,
+      "pairedWith": "WallWrestle_Def"
+    },
+    "WallWrestle_Def": {
+      "duration": 1.0,
+      "impactTime": 0.5,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 0.54,
+      "pairedWith": "WallWrestle_Atk"
+    },
+    "TakedownScramble_Atk": {
+      "duration": 1.133,
+      "impactTime": 0.633,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 0.88,
+      "pairedWith": "TakedownScramble_Def"
+    },
+    "TakedownScramble_Def": {
+      "duration": 1.133,
+      "impactTime": 0.633,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 0.88,
+      "pairedWith": "TakedownScramble_Atk"
+    },
+    "GroundEscape_Atk": {
+      "duration": 1.133,
+      "impactTime": 0.633,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 0.78,
+      "pairedWith": "GroundEscape_Def"
+    },
+    "GroundEscape_Def": {
+      "duration": 1.133,
+      "impactTime": 0.633,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 0.78,
+      "pairedWith": "GroundEscape_Atk"
+    },
+    "KimuraLock_Atk": {
+      "duration": 1.333,
+      "impactTime": 0.7,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 0.72,
+      "pairedWith": "KimuraLock_Def"
+    },
+    "KimuraLock_Def": {
+      "duration": 1.333,
+      "impactTime": 0.7,
+      "isLoop": false,
+      "category": "grapple_paired",
+      "pairDistance": 0.72,
+      "pairedWith": "KimuraLock_Atk"
+    }
+  }
+}

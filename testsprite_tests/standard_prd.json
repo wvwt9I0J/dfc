@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "project": "DFC: Dark Fight Championship — Iron Corner",
+    "version": "2.0.0",
+    "frontendUrl": "http://127.0.0.1:5173",
+    "backendUrl": "http://127.0.0.1:8787",
+    "supabaseProject": "configured-via-env"
+  },
+  "testCases": [
+    {
+      "id": "TC001",
+      "title": "Sinematik Açılış Ekranı ve Görsel Nasıl Oynanır Koç Rehberi",
+      "category": "UI/Onboarding",
+      "expected": "Oyun açılış ekranı ile başlar, Nasıl Oynanır rehberi 5 görsel adımla koçluk mantığını anlatır ve Kafese Gir butonu ana ekrana geçirir."
+    },
+    {
+      "id": "TC002",
+      "title": "3D Sekizgen MMA Kafesi ve 360 Derece Serbest/Hafif Yukarı Kamera",
+      "category": "3D/Camera",
+      "expected": "Boks ringi yerine 8 köşeli tel örgülü MMA oktagon kafesi çizilir, varsayılan kamera hafif yukarıdan bakar ve OrbitControls + kamera açı butonlarıyla 360 derece serbest döndürülür."
+    },
+    {
+      "id": "TC003",
+      "title": "Organik 3D Dövüşçü Anatomisi, Boy-Kilo Orantısı ve Kozmetik",
+      "category": "3D/Character",
+      "expected": "Küp/kutu yerine kaslı atletik 3D anatomi (yüz, çene, omuz, göğüs, karın kası, açık parmak MMA eldiveni, şort) çizilir ve boy/kas/yağ değişimine göre şekillenir."
+    },
+    {
+      "id": "TC004",
+      "title": "Basitleştirilmiş Görsel Koç Görevleri ve 3 Kafes Ligi",
+      "category": "UX/Gameplay",
+      "expected": "Sıradaki koç hedefi görsel kartlarla gösterilir; yan dövüşler, 5 ana rakip ve şampiyon ikon/barlarla sadeleştirilmiş olarak çalışır."
+    },
+    {
+      "id": "TC005",
+      "title": "Go Anti-Cheat API ve Canlı Supabase PostgreSQL 17 Doğrulaması",
+      "category": "Backend/Security",
+      "expected": "Go sunucusu hileli verileri reddeder, geçerli dövüşçüyü doğrular ve Supabase canlı rakip havuzunu döndürür."
+    }
+  ]
+}

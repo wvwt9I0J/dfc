@@ -1,0 +1,54 @@
+{
+  "projectName": "DFC: Dark Fight Championship",
+  "frontendUrl": "http://localhost:5173",
+  "backendUrl": "http://127.0.0.1:8787",
+  "githubTarget": "https://github.com/wvwt9I0J",
+  "testSuites": [
+    {
+      "id": "TS-01",
+      "name": "Boy-Kilo Orantısı ve Kozmetik 3D Modeli",
+      "targetTab": "BOY & KOZMETİK",
+      "assertions": [
+        "Boy sürgüsü (160-208 cm) değiştiğinde doğal kilo ve reach orantılı güncellenir",
+        "XSS karakterleri (<, >) isim alanlarından otomatik temizlenir",
+        "Three.js WebGL 2.5D sahne hatasız çizilir"
+      ]
+    },
+    {
+      "id": "TS-02",
+      "name": "Çoklu Dövüş Sanatı Zorlu Gelişim Ağı",
+      "targetTab": "GELİŞİM AĞI",
+      "assertions": [
+        "En az 2 farklı dövüş sanatı kademe 1 düğümü aynı anda açılabilir",
+        "Ön koşul ve stat şartı karşılanmayan üst kademe/melez düğümler kilitli kalır"
+      ]
+    },
+    {
+      "id": "TS-03",
+      "name": "Koç Kampı: Diyet, Kas-Oksijen Dengesi ve Dinlenme",
+      "targetTab": "KOÇ KAMPI & DİYET",
+      "assertions": [
+        "Diyet değişimi ve idman seansları dinamik kiloyu, kas ve yağ oranını değiştirir",
+        "Dinlenme seansları CNS yorgunluğunu düşürür ve refleks çarpanını iyileştirir"
+      ]
+    },
+    {
+      "id": "TS-04",
+      "name": "3 Organizasyon, Yan Dövüşler ve Lig/Kemer Düşmesi",
+      "targetTab": "3 LİG & HİKAYE",
+      "assertions": [
+        "Yan dövüşler itibar ve SP kazandırır",
+        "Gelişmeden erken meydan okuma kaybedildiğinde lig ve kemer düşmesi tetiklenir"
+      ]
+    },
+    {
+      "id": "TS-05",
+      "name": "Go Anti-Cheat Sunucusu ve Online PvP ELO",
+      "endpoint": "POST /api/validate-build",
+      "assertions": [
+        "Hileli stat (>100) ve XSS isimleri HTTP 422 ile reddedilir",
+        "Bilinmeyen JSON alanları HTTP 400 ile reddedilir"
+      ]
+    }
+  ]
+}
