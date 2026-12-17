@@ -1,151 +1,151 @@
 # DFC: Dark Fight Championship — Iron Corner (v6.1)
 
-> **Sen yumruk atmazsın — sen KOÇSUN!** Kendi dövüşçünün boyunu, kas-yağ dengesini, 6 dövüş sanatı gelişim ağını, kamp bütçesini ve maç içi köşe taktiklerini yönet; otonom yapay zekâ dövüşçünü 3D Oktagon kafesinde şampiyonluğa taşı!
+> **You don't throw the punches — you are the COACH!** Manage your fighter's height, muscle-to-fat composition, 6-discipline martial arts skill web, camp budget, and live corner tactics to guide an autonomous AI fighter to championship gold inside a 3D MMA Octagon.
 
-![DFC 3D Oktagon Sinematik Önizleme](docs/media/dfc_intro_clash.gif)
+![DFC 3D Octagon Cinematic Preview](docs/media/dfc_intro_clash.gif)
 
-**[720p EEVEE 3D Oktagon Sinematik Videosunu İzle / İndir (`dfc_intro_clash.mp4`)](client/public/media/dfc_intro_clash.mp4)**
-
----
-
-## Oyunun Hikayesi & Oynanış Derinliği
-
-**DFC (Dark Fight Championship)** klasik tuşa basıp kombo ezberlediğin bir dövüş oyunu değil; **otonom bir MMA dövüşçüsü ve stratejik köşe koçluğu simülasyonudur.** Kafese giren dövüşçün açtığın becerilere, kondisyonuna, fiziksel oranlarına ve senin köşeden verdiğin canlı taktiklere göre karar verir.
-
-### Temel Oyun Mekanikleri
-- **Otonom Koçluk Rolü:** Dövüşçün ayakta vuruş, klinç, takedown ve yer boğuşması kararlarını kendi yapay zekâsıyla verir. Sen maçtan önce onu hazırlar, raund sırasında **Köşe Taktiklerini** (`Dengeli Merkez`, `Nakavt Baskısı!`, `Bacakları Doğra!`, `Kafes & Mindere Al!`, `Kapan & Kontra!`) ve **Efor Yoğunluğunu** (`Ekonomik`, `Normal`, `Ekstra Efor!`) yönetirsin.
-- **Boy, Orantılı Kilo & Kas-Kardiyo Biyomekaniği:** Seçtiğin boy (`cm`), başlangıç kilonu ve kulaç uzunluğunu (**Reach**) orantılı belirler. Ağırlık basmak vuruş ve güreş gücünü artırır; ancak aşırı kas kütlesi (`%43+`) veya yüksek yağ oranı hareket kabiliyetini düşürür, vuruşları yavaşlatır ve oksijen yakımını hızlandırır. Kardiyo ise vücudu inceltir, çevikliği artırır ve nefes kapasitesini büyütür. Ağır su/diyet kesimi alt sıklet hızı kazandırırken çene dayanıklılığını (`-%17`) zayıflatabilir.
-- **6 Dövüş Sanatı & Gelişim Ağı:** Boks, Kickboks, Muay Thai, Serbest Güreş, Combat Sambo ve BJJ dallarında her maç ve antrenmandan sonra kazandığın Yetenek Puanlarıyla dallanan beceri ağacından yeni teknikler açarsın. Her yeni beceri dövüşçünün kafes içi hareket ve animasyon havuzunu doğrudan değiştirir.
-- **3 Lig / Organizasyon Basamağı, Yan Dövüşler & Lig/Kemer Düşmesi:**
-  1. **Alt Lig (Yeraltı Sokak Kafesi):** ~48 kapüşonlu/bereli sokak seyircisi, variller ve sokak jüri masası.
-  2. **Orta Lig (Ulusal Pro Arena):** 3 kademeli stadyum tribünü, ~115 spor formalı taraftar ve resmi komisyon jürisi.
-  3. **Üst Lig & Online PvP (Dünya Şampiyonası VIP Gala):** 4 kademeli dev tribün, kırmızı VIP halı, altın kordonlar, ~215 smokin/takım elbise/gece elbiseli seyirci, kamera flaşları ve altın şampiyonluk jüri masası.
-  - Orta ve Üst Lig'deki ana 5 şampiyona hemen kafa tutmak yerine **yan dövüşlerle** pişmen gerekir; yeterince güçlenmeden ana maça çıkar ve yenilirsen **lig puanı ve kemer kaybetme (relegation)** riski doğar!
-- **Derin Kamp Ekonomisi & Fizyoloji:**
-  - **Güreş Efor Çarpanı (`2.65x`'e kadar):** Dinlenmemiş, aşırı kaslı veya yüksek yağlı dövüşçüler güreş/klinç sekanslarında nefesini hızla tüketir.
-  - **Rakibe Göre Ölçeklenen Ekstra Efor:** Zayıf rakiplere karşı güçlü patlama sağlar, ancak üst düzey rakiplere karşı tek başına mucize yaratmaz ve **+%38 kontra riski** doğurur.
-  - **\$1.200 Kamp Bütçesi, Azalan Verim & Paslanma:** Aynı antrenmanı arka arkaya zorlamak verimi düşürür (`%100 -> %70 -> %45 -> %20`). Sürekli dinlenmek ise 1. raundda **Paslanma (Ring Rust)** cezasına yol açar.
-  - **Canlı Maç Yaraları & Spor Kliniği:** Maç içinde kaş açılması, kaburga morluğu ve uyluk hasarı üç boyutlu karakter üzerinde canlı shader ile belirir; kalıcı yaralar **Spor Hekimi & Kriyoterapi Kliniği (\$450)** ile hızlandırılabilir.
+**[Watch / Download Full 720p EEVEE 3D Octagon Cinematic (`dfc_intro_clash.mp4`)](client/public/media/dfc_intro_clash.mp4)**
 
 ---
 
-## Teknoloji Mimarisi & Çoklu Dil Altyapısı
+## Story & Deep Coaching Gameplay
+
+**DFC (Dark Fight Championship)** is not a button-mashing arcade brawler — it is an **autonomous MMA fighter & tactical corner-coaching simulation.** Inside the cage, your fighter makes striking, clinch, takedown, and submission decisions driven by their unlocked skill web, conditioning, biomechanics, and the real-time instructions you bark from the corner.
+
+### Core Gameplay Systems
+- **Autonomous AI Coaching Loop:** Your fighter controls cage movement and exchanges on their own AI brain. You prepare them in camp and call live **Corner Tactics** (`Balanced Center`, `Knockout Blitz!`, `Chop the Legs!`, `Cage & Mat Wrestle!`, `Shell & Counter!`) alongside **Effort Intensity** (`Conserve`, `Normal`, `Extra Effort!`) between punches.
+- **Height, Proportional Weight & Muscle-Cardio Biomechanics:** Choosing your fighter's height (`cm`) proportionally sets natural weight and reach. Heavy weight training boosts knockout power and grappling strength, but excessive muscle mass (`43%+`) or high body fat lowers **Mobility**, slows strike speed, and taxes cardio. Cardio training leans the physique, sharpens footwork, and expands oxygen capacity, while severe diet/weight cuts drop down weight classes at the cost of chin durability (`-17%`).
+- **6 Martial Arts Disciplines & Branching Skill Web:** Spend Skill Points earned from fights and training camps across **Boxing, Kickboxing, Muay Thai, Freestyle Wrestling, Combat Sambo, and BJJ**. Every unlocked skill directly expands your fighter's live AI repertoire and 3D animation pool.
+- **3 League Tiers, Warm-Up Fights & League/Belt Relegation:**
+  1. **Lower League (Underground Street Cage):** ~48 street-dressed spectators in hoodies and beanies, industrial barrels, and a street-level judges desk.
+  2. **Mid League (National Pro Arena):** 3-tier stadium bleachers, ~115 jersey-wearing fight fans, and an official commission judges desk.
+  3. **Top League & Online PvP (World Championship VIP Gala):** 4-tier grand stadium, crimson VIP carpet, gold stanchions, ~215 formal tuxedo/suit/evening-gown spectators, camera flashes, and an obsidian-gold championship judges panel.
+  - Jumping straight into top champions without building skills in **side/warm-up fights** risks defeat, **belt loss, and league relegation**.
+- **Deep Camp Economy & Physiology:**
+  - **Grappling Exertion Multiplier (up to `2.65x`):** Unrested, over-muscled, or high-body-fat fighters gas out rapidly during wrestling scrambles and cage clinches.
+  - **Opponent-Scaled Extra Effort:** Pushing `Extra Effort!` gives a surge against weaker/even opponents, never grants an instant free win over elite champions, automatically cuts off below `22%` stamina, and carries a **`+38%` counter-strike exposure** penalty.
+  - **`$1,200` Camp Budget, Diminishing Returns & Ring Rust:** Spamming the same drill back-to-back yields diminishing gains (`100% -> 70% -> 45% -> 20%`). Over-resting before fight night triggers a Round 1 **Ring Rust** penalty.
+  - **Live Cage Wounds & Sports Clinic:** Cuts, bruised ribs, and thigh trauma render live on the 3D shader during bouts and persist as post-match recovery timers — heal naturally with rest or speed recovery (`-6` days) at the **Sports Physician & Cryotherapy Clinic (`$450`)**.
+
+---
+
+## Multi-Language Technology Stack & Architecture
 
 ```mermaid
 flowchart LR
-    WEB["React 19 + TypeScript + Three.js Cel-3D (Vite 6)"] -->|REST + Anti-Cheat| GO["Go 1.25 Sunucu & Kinetik Koreografi API"]
-    GO -->|PostgreSQL 17 + RLS| SB["Supabase Bulut Veritabani & Auth"]
-    WEB <-->|80 Klip @ 30fps + Morphs| GLB["Blender 5.3 EEVEE + GLB/FBX Hatti"]
-    CPP["C++20 Biyomekanik Fizik DLL"] --> UNITY["Unity 6 URP 17 + C#"]
+    WEB["React 19 + TypeScript + Three.js Cel-3D (Vite 6)"] -->|REST + Anti-Cheat| GO["Go 1.25 Server & Kinetic Choreographer API"]
+    GO -->|PostgreSQL 17 + RLS| SB["Supabase Cloud Database & Auth"]
+    WEB <-->|80 Clips @ 30fps + Morphs| GLB["Blender 5.3 EEVEE + GLB/FBX Pipeline"]
+    CPP["C++20 Biomechanics Physics DLL"] --> UNITY["Unity 6 URP 17 + C#"]
     GLB --> UNITY
-    PS["Photoshop PSD 4-Bolge Dovme & Python Pillow/FFmpeg"] --> GLB
-    CS["C# .NET 9 Masaustu Baslatici"] --> WEB
+    PS["Photoshop PSD 4-Zone Tattoos & Python Pillow/FFmpeg"] --> GLB
+    CS["C# .NET 9 Desktop Launcher"] --> WEB
     CS --> GO
 ```
 
-| Katman | Teknoloji & Araçlar | Görev |
+| Layer | Technologies & Tools | Role |
 | --- | --- | --- |
-| **Web İstemci & 3D Sahne** | React 19, TypeScript, Vite 6, Three.js, Framer Motion, Web Audio API | 360° Etkileşimli 8 köşeli MMA Oktagonu, Spider-Verse/Comic Cel-Outline GPU shader'ları, canlı morarma/kesik shader'ları, `InstancedMesh` lig tribünleri & otonom köşe UI |
-| **Otoriter Backend & Anti-Cheat** | Go 1.25, `golang.org/x/time/rate` | Dövüşçü build doğrulama, XSS/stat manipülasyonu engelleme (`HTTP 422`), adaptif AI kinetik koreografi (`/api/choreograph-exchange`), güvenlik başlıkları |
-| **Biyomekanik Fizik Çekirdeği** | C++20 (`engine-cpp/`) | Hareket kabiliyeti, kas-oksijen vergisi, güreş efor çarpanı, knockback, takedown olasılığı ve native `dfc_physics.dll` |
-| **3D Karakter & Animasyon Hattı** | Blender 5.3 (`blender-pipeline/v4/`), Python, EEVEE, FFmpeg | 7.9-kafa grafik roman anatomisi, `BVHTree`/`KDTree` sıfır çakışmalı kollu üst kıyafetler & dar MMA şortu, **80 animasyon klibi @ 30 FPS** (19 senkronize ikili güreş çifti), 9 portre + 720p EEVEE sinematik |
-| **Unity 6 & Masaüstü** | Unity 6 (`6000.7.0f1`) URP 17, HLSL Shader, C# .NET 9 | 80-klip Animator Builder, Cel-Halftone URP Shader, native C++ DLL köprüsü ve .NET 9 masaüstü başlatıcı |
-| **Doku & Varlık Hattı** | Adobe Photoshop `.psd` Scriptleri, Python Pillow | 4 bölgeli anatomik dövme atlası (ön/arka/kollar), comic ink yüz/vücut haritaları ve 6 Türkçe görsel rehber kartı |
-| **Veritabanı & Kalite Doğrulama** | Supabase PostgreSQL 17 (RLS), Vitest, TestSprite MCP | Liderlik tablosu, kariyer & dövüşçü bulut kaydı, 12/12 birim testi & canlı entegrasyon test paketi |
+| **Web Client & 3D Stage** | React 19, TypeScript, Vite 6, Three.js, Framer Motion, Web Audio API | 360° Interactive 8-sided MMA Octagon, Spider-Verse/Comic Cel-Outline GPU shaders, live bruise/cut shaders, `InstancedMesh` league bleachers & autonomous corner HUD |
+| **Authoritative Backend & Anti-Cheat** | Go 1.25, `golang.org/x/time/rate` | Fighter build validation, XSS/stat-tampering rejection (`HTTP 422`), adaptive AI kinetic choreographer (`/api/choreograph-exchange`), strict security headers |
+| **Biomechanics Physics Core** | C++20 (`engine-cpp/`) | Mobility stiffness, muscle-oxygen tax, grappling exertion multiplier, knockback, takedown probability & native `dfc_physics.dll` |
+| **3D Character & Animation Pipeline** | Blender 5.3 (`blender-pipeline/v4/`), Python, EEVEE, FFmpeg | 7.9-head graphic-novel anatomy, `BVHTree`/`KDTree` zero-clipping sleeved outfits & tight MMA shorts, **80 baked clips @ 30 FPS** (19 paired grappling sequences), 9 portraits + 720p EEVEE cinematic |
+| **Unity 6 & Desktop** | Unity 6 (`6000.7.0f1`) URP 17, HLSL Shader, C# .NET 9 | 80-clip Animator Builder, Cel-Halftone URP Shader, native C++ DLL bridge & `.NET 9` desktop launcher |
+| **Textures & Art Pipeline** | Adobe Photoshop `.psd` Scripts, Python Pillow | 4-zone anatomical tattoo atlas (chest/back/left-arm/right-arm), comic ink face/body/wrap/hoodie maps & 6 visual tutorial cards |
+| **Database & Verification** | Supabase PostgreSQL 17 (RLS), Vitest, TestSprite MCP | Leaderboard, career/fighter cloud sync, 12/12 unit & physics tests & live end-to-end verification |
 
 ---
 
-## 3D Karakter Tasarımı, Kıyafetler & Sinematik Galeri
+## 3D Character Design, Sleeved Outfits & Cinematic Showcase
 
-### 1. Grafik-Roman Anatomisi, Yüz Tipleri & Saçlar
-![DFC 3D Anatomi ve Saç Çeşitleri](docs/media/sheet_06_v6_human_anatomy_shorts_hairs.png)
+### 1. Graphic-Novel Anatomy, Face Archetypes & Hairstyles
+![DFC 3D Anatomy and Hairstyles](docs/media/sheet_06_v6_human_anatomy_shorts_hairs.png)
 
-### 2. Sıfır Çakışmalı Kollu Üst Kıyafetler & Dar MMA Şortları
-![DFC Üst Kıyafetler ve MMA Şortları](docs/media/sheet_08_v7_outfits_shorts.png)
+### 2. Zero-Clipping Sleeved Upper Outfits & Athletic MMA Shorts
+![DFC Sleeved Outfits and MMA Shorts](docs/media/sheet_08_v7_outfits_shorts.png)
 
-### 3. Blender EEVEE Dark-Octagon Sinematik Kareleri
-![DFC Sinematik Kareler](docs/media/sheet_07_v6_cinematic_frames.png)
-
----
-
-## Nasıl Oynanır? (Görselli 6 Adım Rehberi)
-
-### Adım 1 — Fiziksel Kimlik, Yüz, Saç, Dövme & Kıyafetini Tasarla
-![Adım 1: Karakter ve Kozmetik Oluşturma](client/public/guide/step_1.png)
-Dövüşçünün boyunu, doğal kilosunu/ulaşımını, 4 yüz tipinden birini, 11 saç modelini, 4 bölgeli dövmelerini, bandajlarını ve kafes üst kıyafetini seç.
-
-### Adım 2 — 6 Dövüş Sanatı Gelişim Ağından Beceriler Aç
-![Adım 2: Dövüş Sanatı Beceri Ağı](client/public/guide/step_2.png)
-Her maç ve antrenmandan sonra kazandığın Yetenek Puanlarını harcayarak yeni yumruk, tekme, klinç, takedown ve pes ettirme tekniklerini aç.
-
-### Adım 3 — Bütçe, Kas-Kardiyo Dengesi & Azalan Verimle Kamp Yönetimi
-![Adım 3: Koç Kampı ve Azalan Verim](client/public/guide/step_3.png)
-\$1.200 başlangıç bütçeni koru; aynı antrenmanı arka arkaya zorlayarak verimi düşürme ve maç öncesi aşırı dinlenip Paslanma (Ring Rust) cezası alma.
-
-### Adım 4 — 3 Lig Basamağı, Yan Dövüşler & Kemer Savunması
-![Adım 4: Lig İlerlemesi ve Şampiyonlar](client/public/guide/step_4.png)
-Alt Lig'den Üst Lig VIP Galası'na tırman. Hazırlıksız ana maça çıkmadan önce yan dövüşlerde güçlen; aksi halde lig ve kemer düşüşü yaşarsın.
-
-### Adım 5 — Canlı 3D Oktagon İçinde Köşe Taktikleri & Ekstra Efor Yönetimi
-![Adım 5: Canlı Maç ve Köşe Yönetimi](client/public/guide/step_5.png)
-Raund sırasında rakibe göre strateji değiştir, güreş eforunu gözet ve kritik anlarda `EKSTRA EFOR!` ile baskı kur — düşük staminada sistem otomatik korumaya geçer.
-
-### Adım 6 — Maç Sonu Yaralanma İyileşmesi, Spor Kliniği & Online Arena
-![Adım 6: Yaralar, Klinik ve Online Arena](client/public/guide/step_6.png)
-Maç sonrası yaralarını dinlendir veya **Spor Hekimi & Kriyoterapi Kliniği** ile hızla onar; ardından Go Anti-Cheat & Supabase destekli Online PvP Arena'da ELO kas.
+### 3. Blender EEVEE Dark-Octagon Cinematic Stills
+![DFC Cinematic Frames](docs/media/sheet_07_v6_cinematic_frames.png)
 
 ---
 
-## Kurulum & Çalıştırma (Yerel ve Bulut / Vercel)
+## How to Play (6-Step Visual Guide)
 
-> **Güvenlik Notu:** Bu depoda **hiçbir canlı API anahtarı, şifre veya `.env` dosyası bulunmaz**. Yerel geliştirme `.env` dosyalarınız `.gitignore` ile korunur; canlı yayın için örnek şablonlardan kendi ortam değişkenlerinizi tanımlayın.
+### Step 1 — Sculpt Physical Identity, Face, Hair, Tattoos & Cage Gear
+![Step 1: Fighter Creation and Cosmetics](client/public/guide/step_1.png)
+Set height, proportional weight and reach, pick from 4 human face shapes, 11 hairstyles, 4-zone body tattoos, wraps/bandages, and sleeved upper outfits.
 
-### 1. Ortam Değişkenlerini Hazırlayın
+### Step 2 — Unlock Techniques Across 6 Martial Arts Trees
+![Step 2: Martial Arts Skill Web](client/public/guide/step_2.png)
+Spend Skill Points gained from training and bouts to unlock new punches, kicks, clinch knees, takedowns, and submissions.
+
+### Step 3 — Balance Budget, Muscle/Cardio Physics & Diminishing Returns
+![Step 3: Coach Camp and Diminishing Returns](client/public/guide/step_3.png)
+Manage your `$1,200` camp budget carefully — repeating the same drill lowers efficiency (`100% -> 70% -> 45% -> 20%`), while over-resting risks Round 1 Ring Rust.
+
+### Step 4 — Climb 3 League Tiers, Take Warm-Up Fights & Defend Belts
+![Step 4: League Progression and Champions](client/public/guide/step_4.png)
+Rise from Underground Street cages to National Pro arenas and the World Championship VIP Gala. Build up in warm-up bouts before challenging main contenders or risk relegation.
+
+### Step 5 — Call Live Octagon Tactics & Manage Effort Intensity
+![Step 5: Live Octagon Tactics and Effort Control](client/public/guide/step_5.png)
+Adapt your corner gameplan mid-round, watch your fighter's grappling exertion load, and toggle `EXTRA EFFORT!` selectively at high stamina.
+
+### Step 6 — Heal Post-Match Wounds, Visit the Clinic & Compete Online
+![Step 6: Recovery Clinic and Online PvP Arena](client/public/guide/step_6.png)
+Recover from cuts and limb trauma through rest or the Sports Physician & Cryotherapy Clinic, then test your build in the Go Anti-Cheat & Supabase Online PvP Arena.
+
+---
+
+## Setup & Running Locally or on Vercel
+
+> **Security Note:** This repository contains **zero live API keys, secrets, or `.env` files.** Local `.env` configs stay ignored via `.gitignore`; configure environment variables from the provided `.example` templates.
+
+### 1. Configure Environment Variables
 ```bash
-# İstemci (React / Vite)
+# Frontend Client (React / Vite)
 cp client/.env.example client/.env
 
-# Backend (Go 1.25)
+# Backend Server (Go 1.25)
 cp server-go/.env.example server-go/.env
 
-# İsteğe Bağlı MCP Şablonu
+# Optional MCP Config Template
 cp .mcp.example.json .mcp.json
 ```
 
-`client/.env` ve `server-go/.env` dosyalarının içine kendi **Supabase Project URL** ve **Publishable Key** değerlerinizi yazın (`SUPABASE_SECRET_KEY` asla frontend tarafına yazılmaz).
+Fill in your own **Supabase Project URL** and **Publishable Key** inside `client/.env` and `server-go/.env` (never expose secret keys in client-side code).
 
-### 2. Yerelde Backend ve Frontend'i Başlatın
+### 2. Start Backend & Frontend Locally
 ```bash
-# 1) Go Anti-Cheat & Koreografi API (:8787)
+# 1) Go Anti-Cheat & Choreography API (:8787)
 cd server-go
 go run .
 
-# 2) React + Three.js 3D İstemci (:5173)
+# 2) React + Three.js 3D Client (:5173)
 cd client
 npm install
 npm run dev
 ```
 
-### 3. Testleri & Derlemeleri Çalıştırın
+### 3. Run Tests & Production Builds
 ```bash
-# Frontend Birim Testleri & Üretim Derlemesi
+# Frontend Unit Tests & Production Build
 cd client
 npm test -- --run
 npm run build
 
-# Go Sunucu Testleri
+# Go Server Unit & Security Tests
 cd ../server-go
 go test -count=1 -v ./...
 
-# Canlı Entegrasyon & Medya Kontrolü (:8787 & :5173 açıkken)
+# Live Integration & Asset Suite (requires :8787 & :5173 running)
 node testsprite_tests/run_testsprite_checks.mjs --live
 ```
 
-### 4. Vercel Üzerinden Yayınlama
-Depo kökünde hazır [`vercel.json`](vercel.json) bulunur:
-1. GitHub reposunu Vercel'e bağlayın (Root Directory: `.`).
-2. **Project Settings -> Environment Variables** altına şu değişkenleri ekleyin:
-   - `VITE_SUPABASE_URL` — Supabase proje adresiniz
-   - `VITE_SUPABASE_PUBLISHABLE_KEY` — Supabase herkese açık publishable / anon anahtarınız
-   - `VITE_GO_SERVER_URL` — Barındırdığınız Go backend (`server-go`) HTTPS adresi
-3. Deploy butonuna basın; `vercel.json` otomatik olarak `client/` altını derleyip yayınlayacaktır.
+### 4. Deploy Frontend to Vercel
+A ready-to-use [`vercel.json`](vercel.json) is included at the repository root:
+1. Import the GitHub repository into Vercel (Root Directory: `.`).
+2. Add these keys under **Project Settings -> Environment Variables**:
+   - `VITE_SUPABASE_URL` — Your Supabase project URL
+   - `VITE_SUPABASE_PUBLISHABLE_KEY` — Your public Supabase publishable / anon key
+   - `VITE_GO_SERVER_URL` — HTTPS URL of your hosted `server-go` backend
+3. Deploy — Vercel will automatically install dependencies and serve `client/dist`.
